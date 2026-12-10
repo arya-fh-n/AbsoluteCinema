@@ -2,4 +2,29 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Material3 Color Generator result -->
+    <color name="primary">#293044</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#C8D0E6</color>
+    <color name="onPrimaryContainer">#1F2433</color>
+    <color name="secondary">#4A4963</color>
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="secondaryContainer">#D3D3E6</color>
+    <color name="onSecondaryContainer">#262633</color>
+    <color name="tertiary">#575E74</color>
+    <color name="onTertiary">#FFFFFF</color>
+    <color name="tertiaryContainer">#D3D8E6</color>
+    <color name="onTertiaryContainer">#262933</color>
+    <color name="error">#B3261E</color>
+    <color name="onError">#FFFFFF</color>
+    <color name="errorContainer">#E6ACA9</color>
+    <color name="onErrorContainer">#330B09</color>
+    <color name="background">#fcfcfc</color>
+    <color name="onBackground">#323233</color>
+    <color name="surface">#fcfcfc</color>
+    <color name="onSurface">#323233</color>
+    <color name="surfaceVariant">#e0e1e6</color>
+    <color name="onSurfaceVariant">#5e6066</color>
+    <color name="outline">#8d9099</color>
 </resources>

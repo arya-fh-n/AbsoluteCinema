@@ -24,4 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "AbsoluteCinema"
 include(":app")
- 
+include(":domain")
+include(":data")
