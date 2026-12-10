@@ -41,9 +41,6 @@ val dataModule = module {
     }
 
     single<MovieRepository> {
-        MovieRepositoryImpl(
-            api = get(),
-            dispatcher = get()
-        )
+        MovieRepositoryImpl(api = get())
     }
 }

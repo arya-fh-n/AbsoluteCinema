@@ -21,4 +21,6 @@ dependencies {
     implementation(libs.coroutines.core)
     implementation(libs.koin.core)
     testImplementation(libs.junit)
+    implementation(libs.paging.runtime)
+    implementation(libs.timber)
 }

@@ -78,5 +78,8 @@ dependencies {
     implementation(libs.paging.runtime)
     implementation(libs.coroutines.android)
 
+    // Timber
+    implementation(libs.timber)
+
     testImplementation(libs.junit)
 }

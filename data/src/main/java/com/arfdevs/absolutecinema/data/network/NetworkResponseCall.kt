@@ -70,7 +70,7 @@ internal class NetworkResponseCall<T>(
                     NetworkResultWrapper.Error(
                         code = code,
                         message = message,
-                        data = data.takeIf { !it.entrySet().isEmpty() },
+                        data = data.takeIf { it.entrySet().isNotEmpty() },
                         headers = headers
                     )
                 )
@@ -89,11 +89,6 @@ internal class NetworkResponseCall<T>(
     override fun isCanceled(): Boolean = delegate.isCanceled
     override fun request(): Request = delegate.request()
     override fun timeout(): Timeout = delegate.timeout()
-
-    private fun String.containsExpiredSubstring() = listOf(
-        this.contains("invalid", true),
-        this.contains("expired", true)
-    ).any { it }
 
     private fun respond(
         callback: Callback<NetworkResultWrapper<T?>>,

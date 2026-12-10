@@ -1,26 +1,48 @@
 package com.arfdevs.absolutecinema.data.repository
 
-import com.arfdevs.absolutecinema.data.dispatcher.CoroutinesDispatcherProvider
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import com.arfdevs.absolutecinema.data.mapper.toDomain
+import com.arfdevs.absolutecinema.data.network.NetworkResultWrapper
 import com.arfdevs.absolutecinema.data.remote.api.MovieApi
-import com.arfdevs.absolutecinema.data.utils.processResponse
+import com.arfdevs.absolutecinema.data.utils.orZero
+import com.arfdevs.absolutecinema.domain.base.GenericPagingSource
 import com.arfdevs.absolutecinema.domain.model.MovieModel
+import com.arfdevs.absolutecinema.domain.model.PaginatedModel
 import com.arfdevs.absolutecinema.domain.repository.MovieRepository
-import com.arfdevs.absolutecinema.domain.result.DomainResult
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
 
 class MovieRepositoryImpl(
-    private val api: MovieApi,
-    private val dispatcher: CoroutinesDispatcherProvider
+    private val api: MovieApi
 ) : MovieRepository {
 
-    override suspend fun getPopularMovies(): DomainResult<List<MovieModel>> =
-        withContext(dispatcher.io) {
-            val result = api.getPopularMovies()
-            return@withContext processResponse(result) { success ->
-                val movieResponses = success.data?.results.orEmpty()
-                val domainModels = movieResponses.map { it.toDomain() }
-                DomainResult.Success(domainModels, success.message)
+    override fun getPopularMovies(): Flow<PagingData<MovieModel>> {
+        return Pager(
+            config = PagingConfig(
+                pageSize = 20,
+                initialLoadSize = 20,
+                prefetchDistance = 5,
+                enablePlaceholders = false
+            ),
+            pagingSourceFactory = {
+                GenericPagingSource { page ->
+                    when (val response = api.getPopularMovies(page = page)) {
+                        is NetworkResultWrapper.Error -> throw Exception(response.message)
+                        is NetworkResultWrapper.Exception -> throw response.throwable
+                        is NetworkResultWrapper.Success -> {
+                            PaginatedModel(
+                                results = response.data?.pagedList?.map {
+                                    it.toDomain()
+                                } ?: emptyList(),
+                                page = response.data?.page.orZero(),
+                                totalPages = response.data?.totalPages.orZero(),
+                                totalResults = response.data?.totalResults.orZero()
+                            )
+                        }
+                    }
+                }
             }
-        }
+        ).flow
+    }
 }

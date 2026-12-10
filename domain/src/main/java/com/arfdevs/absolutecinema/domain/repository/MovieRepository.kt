@@ -1,8 +1,9 @@
 package com.arfdevs.absolutecinema.domain.repository
 
+import androidx.paging.PagingData
 import com.arfdevs.absolutecinema.domain.model.MovieModel
-import com.arfdevs.absolutecinema.domain.result.DomainResult
+import kotlinx.coroutines.flow.Flow
 
 interface MovieRepository {
-    suspend fun getPopularMovies(): DomainResult<List<MovieModel>>
+    fun getPopularMovies(): Flow<PagingData<MovieModel>>
 }

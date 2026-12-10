@@ -1,7 +1,5 @@
 package com.arfdevs.absolutecinema.presentation.helper.state
 
-import com.arfdevs.absolutecinema.domain.result.DomainResult
-
 sealed class UiState<out R> {
 
     data class Success<out R>(val data: R, val message: String = "") : UiState<R>()

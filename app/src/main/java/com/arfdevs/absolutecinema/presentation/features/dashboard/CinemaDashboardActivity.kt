@@ -2,15 +2,18 @@ package com.arfdevs.absolutecinema.presentation.features.dashboard
 
 import android.os.Bundle
 import android.widget.Toast
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.paging.LoadState
+import androidx.recyclerview.widget.GridLayoutManager
+import com.arfdevs.absolutecinema.R
 import com.arfdevs.absolutecinema.base.BaseActivity
 import com.arfdevs.absolutecinema.databinding.ActivityCinemaDashboardBinding
 import com.arfdevs.absolutecinema.presentation.features.dashboard.adapter.CinemaDashboardAdapter
+import com.arfdevs.absolutecinema.presentation.features.dashboard.adapter.CinemaDashboardLoadStateAdapter
 import com.arfdevs.absolutecinema.presentation.features.dashboard.viewmodel.CinemaDashboardViewModel
-import com.arfdevs.absolutecinema.presentation.helper.isError
+import com.arfdevs.absolutecinema.presentation.helper.GridSpacingItemDecoration
 import com.arfdevs.absolutecinema.presentation.helper.launchAndCollectIn
-import com.arfdevs.absolutecinema.presentation.helper.state.UiState
 import com.arfdevs.absolutecinema.presentation.helper.visibleIf
+import com.arfdevs.absolutecinema.utils.timberDebug
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CinemaDashboardActivity : BaseActivity<ActivityCinemaDashboardBinding>(
@@ -25,47 +28,79 @@ class CinemaDashboardActivity : BaseActivity<ActivityCinemaDashboardBinding>(
         }
     }
 
+    private val footerStateAdapter by lazy {
+        CinemaDashboardLoadStateAdapter {
+            movieAdapter.retry()
+        }
+    }
+
+    private val headerStateAdapter by lazy {
+        CinemaDashboardLoadStateAdapter {
+            movieAdapter.retry()
+        }
+    }
+
     override fun initView(savedInstanceState: Bundle?) {
         applyInsets(applyTop = true)
         initListeners()
         initObservers()
-        viewModel.fetchPopularMovies()
     }
 
     private fun initListeners() {
-        binding.btnRetry.setOnClickListener {
-            viewModel.fetchPopularMovies()
-        }
-
         binding.rvMovies.apply {
-            layoutManager = LinearLayoutManager(this@CinemaDashboardActivity)
-            adapter = movieAdapter
+            layoutManager = GridLayoutManager(this@CinemaDashboardActivity, 2)
+            adapter = movieAdapter.withLoadStateHeaderAndFooter(
+                footer = footerStateAdapter,
+                header = headerStateAdapter
+            )
+            setHasFixedSize(true)
+            if (itemDecorationCount == 0) {
+                addItemDecoration(
+                    GridSpacingItemDecoration(
+                        spanCount = 2,
+                        spacing = resources.getDimensionPixelSize(R.dimen._12dp),
+                    )
+                )
+            }
         }
     }
 
     private fun initObservers() = with(viewModel) {
-        moviesState.launchAndCollectIn(this@CinemaDashboardActivity) { state ->
-            val isLoading = state is UiState.Loading
-            val isError = state.isError(true)
+        popularMovies.launchAndCollectIn(this@CinemaDashboardActivity) {
+            movieAdapter.submitData(it)
+        }
 
-            binding.progressBar.visibleIf(isLoading)
+        movieAdapter.loadStateFlow.launchAndCollectIn(this@CinemaDashboardActivity) {loadStates ->
+            timberDebug("Refresh: ${loadStates.refresh} | Append: ${loadStates.append}")
+            val refreshState = loadStates.refresh
+            val appendState = loadStates.append
+            val prependState = loadStates.prepend
 
-            binding.layoutError.visibleIf(isError)
-            val message = when (state) {
-                is UiState.Error -> state.message.ifBlank { "Failed to load movies (Error Code: ${state.errorCode})" }
-                is UiState.ErrorEmpty -> state.message.ifBlank { "No movies available." }
-
-                UiState.ErrorConnection -> "Network error. Please check your connection."
-                UiState.Empty -> "No data found."
-                else -> ""
+            val isRefreshing = listOf(refreshState, appendState, prependState).any {
+                it is LoadState.Loading
             }
 
-            if (isError) binding.tvErrorMessage.text = message
+            binding.pbDashboard.visibleIf(isRefreshing)
 
-            binding.rvMovies.visibleIf(state is UiState.Success)
-            if (state is UiState.Success) {
-                movieAdapter.submitList(state.data)
+            val isEmpty = listOf(refreshState, appendState, prependState).any {
+                it is LoadState.NotLoading && movieAdapter.itemCount == 0
             }
+
+            val refreshError = loadStates.refresh as? LoadState.Error
+            val appendError = loadStates.append as? LoadState.Error
+            val prependError = loadStates.prepend as? LoadState.Error
+            val hasError = listOf(refreshError, appendError, prependError).any {
+                it != null
+            }
+
+            val error = listOf(refreshError, appendError, prependError).firstNotNullOfOrNull {
+                it?.error?.localizedMessage
+            } ?: getString(R.string.general_error_message)
+
+            binding.layoutError.visibleIf(hasError)
+            if (hasError) binding.tvErrorMessage.text = error
+
+            binding.rvMovies.visibleIf(movieAdapter.itemCount > 0)
         }
     }
 

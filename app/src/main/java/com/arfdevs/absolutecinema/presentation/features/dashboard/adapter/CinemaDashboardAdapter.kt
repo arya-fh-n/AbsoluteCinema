@@ -2,42 +2,46 @@ package com.arfdevs.absolutecinema.presentation.features.dashboard.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
-import com.arfdevs.absolutecinema.databinding.ItemMovieBinding
+import com.arfdevs.absolutecinema.R
+import com.arfdevs.absolutecinema.databinding.ItemCinemaDashboardBinding
 import com.arfdevs.absolutecinema.domain.model.MovieModel
+import com.arfdevs.absolutecinema.presentation.helper.Cinema
+import com.bumptech.glide.Glide
 
 class CinemaDashboardAdapter(
-    private val onItemClick: (MovieModel) -> Unit = {}
-) : ListAdapter<MovieModel, CinemaDashboardAdapter.MovieViewHolder>(MOVIE_DIFF_CALLBACK) {
+    private val onItemClick: (MovieModel) -> Unit = {},
+) : PagingDataAdapter<MovieModel, CinemaDashboardAdapter.MovieViewHolder>(MOVIE_DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
-        val binding = ItemMovieBinding.inflate(
+        val binding = ItemCinemaDashboardBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false
+            false,
         )
         return MovieViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: MovieViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        getItem(position)?.let {
+            holder.bind(it)
+        }
     }
 
     inner class MovieViewHolder(
-        private val binding: ItemMovieBinding
+        private val binding: ItemCinemaDashboardBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(movie: MovieModel) {
             binding.tvTitle.text = movie.title
-            binding.tvReleaseDate.text = movie.releaseDate
-            binding.tvRating.text = "★ %.1f / 10 (%d)".format(movie.voteAverage, movie.voteCount)
-            binding.tvOverview.text = movie.overview
+            binding.tvRating.text =
+                itemView.context.getString(R.string.cinema_rating_format).format(movie.voteAverage)
 
-            val imageUrl = if (!movie.posterPath.isNullOrEmpty()) {
-                "https://image.tmdb.org/t/p/w500${movie.posterPath}"
+            val imageUrl = if (movie.posterPath.isNotBlank()) {
+                Cinema.BACKDROP_PATH + movie.posterPath
             } else {
                 null
             }

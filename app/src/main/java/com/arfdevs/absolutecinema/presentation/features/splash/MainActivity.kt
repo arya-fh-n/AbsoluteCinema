@@ -1,4 +1,4 @@
-package com.arfdevs.absolutecinema
+package com.arfdevs.absolutecinema.presentation.features.splash
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter

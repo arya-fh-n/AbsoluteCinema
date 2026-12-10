@@ -18,6 +18,7 @@ paging = "3.3.6"
 lifecycle = "2.8.7"
 coroutines = "1.9.0"
 glide = "4.16.0"
+timber = "5.0.1"
 ksp = "2.1.10-1.0.31"
 
 [libraries]
@@ -62,6 +63,9 @@ coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-
 # Glide
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 glide-compiler = { group = "com.github.bumptech.glide", name = "compiler", version.ref = "glide" }
+
+# Timber
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

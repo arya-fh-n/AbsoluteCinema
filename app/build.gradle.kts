@@ -63,6 +63,9 @@ dependencies {
     // Paging
     implementation(libs.paging.runtime)
 
+    // Timber
+    implementation(libs.timber)
+
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
