@@ -98,6 +98,11 @@ class CinemaFilteredByGenreFragment : BaseFragment<
     }
 
     private fun initObservers() = with(viewModel) {
+        selectedGenre.launchAndCollectIn(viewLifecycleOwner) {
+            if (it != null) binding.tbFilteredByGenre.title =
+                getString(R.string.title_filtered_by_genre, it.name)
+        }
+
         movieByGenres.launchAndCollectIn(viewLifecycleOwner) {
             filteredByGenreAdapter.submitData(it)
         }

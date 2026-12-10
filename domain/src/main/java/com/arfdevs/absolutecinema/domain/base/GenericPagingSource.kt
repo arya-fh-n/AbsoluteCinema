@@ -3,6 +3,7 @@ package com.arfdevs.absolutecinema.domain.base
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.arfdevs.absolutecinema.domain.model.PaginatedModel
+import com.arfdevs.absolutecinema.domain.utils.timberError
 import kotlinx.coroutines.CancellationException
 
 
@@ -29,8 +30,10 @@ class GenericPagingSource<Source : Any>(
                 nextKey = next
             )
         } catch (e: CancellationException) {
+            timberError("load", e)
             throw e
         } catch (e: Exception) {
+            timberError("load", e)
             LoadResult.Error(e)
         }
     }

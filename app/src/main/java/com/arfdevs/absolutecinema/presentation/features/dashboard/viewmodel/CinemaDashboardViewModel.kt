@@ -9,7 +9,6 @@ import com.arfdevs.absolutecinema.domain.model.GenreModel
 import com.arfdevs.absolutecinema.domain.model.MovieModel
 import com.arfdevs.absolutecinema.domain.repository.MovieRepository
 import com.arfdevs.absolutecinema.presentation.features.dashboard.helper.UiEvent
-import com.arfdevs.absolutecinema.presentation.features.dashboard.model.GenreChipUiModel
 import com.arfdevs.absolutecinema.presentation.helper.handleResult
 import com.arfdevs.absolutecinema.presentation.helper.state.UiState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -49,14 +48,15 @@ class CinemaDashboardViewModel(
         val result = repository.getGenres().handleResult()
         _genres.value = result
     }
-    private val selectedGenre = MutableStateFlow<GenreItemModel?>(null)
+    private val _selectedGenre = MutableStateFlow<GenreItemModel?>(null)
+    val selectedGenre = _selectedGenre.asStateFlow()
 
     fun selectGenre(genre: GenreItemModel) {
-        selectedGenre.value = genre
+        _selectedGenre.value = genre
     }
 
     val movieByGenres: Flow<PagingData<MovieModel>> =
-        selectedGenre.filterNotNull().distinctUntilChanged().flatMapLatest {
+        _selectedGenre.filterNotNull().distinctUntilChanged().flatMapLatest {
             repository.getMoviesByGenre(it.id)
         }.cachedIn(viewModelScope)
 

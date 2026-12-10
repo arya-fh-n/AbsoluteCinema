@@ -1,5 +1,6 @@
 package com.arfdevs.absolutecinema.presentation.features.dashboard.fragments
 
+import androidx.navigation.fragment.findNavController
 import com.arfdevs.absolutecinema.R
 import com.arfdevs.absolutecinema.base.BaseFragment
 import com.arfdevs.absolutecinema.databinding.FragmentCinemaGenresBinding
@@ -44,6 +45,10 @@ class CinemaGenresFragment : BaseFragment<FragmentCinemaGenresBinding>(
                 includeEdge = false
             ))
             setHasFixedSize(true)
+        }
+
+        binding.tbGenres.setNavigationOnClickListener {
+            findNavController().popBackStack()
         }
     }
 

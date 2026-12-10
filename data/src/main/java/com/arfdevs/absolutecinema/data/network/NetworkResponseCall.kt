@@ -1,6 +1,7 @@
 package com.arfdevs.absolutecinema.data.network
 
 import android.util.Log
+import com.arfdevs.absolutecinema.data.utils.timberError
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -55,6 +56,7 @@ internal class NetworkResponseCall<T>(
                 return try {
                     Gson().fromJson(jsonObject, ErrorResponse::class.java) ?: ErrorResponse()
                 } catch (e: Exception) {
+                    timberError("parseErrorResponse", e)
                     ErrorResponse()
                 }
             }
@@ -107,6 +109,7 @@ internal class NetworkResponseCall<T>(
                 JsonObject()
             }
         } catch (e: Exception) {
+            timberError("parseJson", e)
             JsonObject()
         }
     }

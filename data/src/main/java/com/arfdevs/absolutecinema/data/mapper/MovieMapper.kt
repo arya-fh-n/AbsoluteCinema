@@ -1,13 +1,13 @@
 package com.arfdevs.absolutecinema.data.mapper
 
 import com.arfdevs.absolutecinema.data.remote.response.MovieGenresResponse
-import com.arfdevs.absolutecinema.data.remote.response.PopularMoviesResponse
+import com.arfdevs.absolutecinema.data.remote.response.MovieResponse
 import com.arfdevs.absolutecinema.data.utils.orZero
 import com.arfdevs.absolutecinema.domain.model.GenreItemModel
 import com.arfdevs.absolutecinema.domain.model.GenreModel
 import com.arfdevs.absolutecinema.domain.model.MovieModel
 
-fun PopularMoviesResponse?.toDomain(): MovieModel {
+fun MovieResponse?.toDomain(): MovieModel {
     return this?.run {
         MovieModel(
             id = id.orZero(),

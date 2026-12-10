@@ -9,6 +9,7 @@ import com.arfdevs.absolutecinema.base.BaseActivity
 import com.arfdevs.absolutecinema.databinding.ActivityCinemaDetailBinding
 import com.arfdevs.absolutecinema.domain.model.MovieDetailModel
 import com.arfdevs.absolutecinema.presentation.features.detail.adapter.ReviewsAdapter
+import com.arfdevs.absolutecinema.presentation.features.detail.fragment.ReviewsBottomSheetDialogFragment
 import com.arfdevs.absolutecinema.presentation.features.detail.viewmodel.CinemaDetailViewModel
 import com.arfdevs.absolutecinema.presentation.helper.Args
 import com.arfdevs.absolutecinema.presentation.helper.HorizontalSpacingDecoration
@@ -23,6 +24,7 @@ import com.google.android.material.chip.Chip
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
 import androidx.core.net.toUri
+import com.arfdevs.absolutecinema.utils.timberError
 
 class CinemaDetailActivity : BaseActivity<ActivityCinemaDetailBinding>(
     ActivityCinemaDetailBinding::inflate
@@ -58,6 +60,12 @@ class CinemaDetailActivity : BaseActivity<ActivityCinemaDetailBinding>(
         }
 
         binding.btnRetry.setOnClickListener { viewModel.getDetails() }
+        binding.btnSeeMoreReviews.setOnClickListener {
+            ReviewsBottomSheetDialogFragment.newInstance().show(
+                supportFragmentManager,
+                ReviewsBottomSheetDialogFragment.TAG
+            )
+        }
     }
 
     private fun initObservers() = with(viewModel) {
@@ -106,6 +114,7 @@ class CinemaDetailActivity : BaseActivity<ActivityCinemaDetailBinding>(
         val hasReviews = movie.reviews.isNotEmpty()
         tvReviewsLabel.visibleIf(hasReviews)
         rvReviews.visibleIf(hasReviews)
+        btnSeeMoreReviews.visibleIf(hasReviews && movie.showSeeMore)
         reviewsAdapter.submitList(movie.reviews)
 
         btnWatchTrailer.visibleIf(movie.trailerKey.isNotBlank())
@@ -135,9 +144,11 @@ class CinemaDetailActivity : BaseActivity<ActivityCinemaDetailBinding>(
         try {
             startActivity(appIntent)
         } catch (e: ActivityNotFoundException) {
+            timberError("openTrailer", e)
             try {
                 startActivity(webIntent)
             } catch (e: ActivityNotFoundException) {
+                timberError("openTrailer", e)
                 showToast("No app available to play the trailer.")
             }
         }

@@ -2,6 +2,7 @@ package com.arfdevs.absolutecinema.data.mapper
 
 import com.arfdevs.absolutecinema.data.helper.Cinema
 import com.arfdevs.absolutecinema.data.remote.response.MovieDetailResponse
+import com.arfdevs.absolutecinema.data.remote.response.ReviewResponse
 import com.arfdevs.absolutecinema.data.utils.orZero
 import com.arfdevs.absolutecinema.data.utils.toAvatarUrl
 import com.arfdevs.absolutecinema.data.utils.toDisplayDate
@@ -24,6 +25,7 @@ fun MovieDetailResponse?.toDomain(): MovieDetailModel {
             genres = genres.orEmpty().mapNotNull { it?.name?.takeIf(String::isNotBlank) },
             overview = overview.orEmpty(),
             reviews = reviews?.results.orEmpty().mapNotNull { it.toDomain() },
+            showSeeMore = reviews?.totalPages.orZero() > 1,
             trailerKey = videos?.results.pickTrailerKey().orEmpty()
         )
     } ?: MovieDetailModel()
@@ -74,4 +76,26 @@ private fun List<MovieDetailResponse.VideoResponse?>?.pickTrailerKey(): String? 
     return (youtube.filter { it.type.equals("Trailer", ignoreCase = true) }.best()
         ?: youtube.filter { it.type.equals("Teaser", ignoreCase = true) }.best())
         ?.key
+}
+
+fun ReviewResponse?.toDomain(): ReviewModel? {
+    return this?.run {
+        val reviewId = id ?: return null
+        val body = content?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+
+        val authorName = authorDetails?.name?.takeIf { it.isNotBlank() }
+            ?: authorDetails?.username?.takeIf { it.isNotBlank() }
+            ?: author?.takeIf { it.isNotBlank() }
+            ?: "Anonymous"
+
+        ReviewModel(
+            id = reviewId,
+            authorName = authorName,
+            avatarUrl = authorDetails?.avatarPath.toAvatarUrl().orEmpty(),
+            rating = authorDetails?.rating.orZero(),
+            content = body,
+            createdAt = createdAt?.toReviewDate().orEmpty(),
+            url = url.orEmpty(),
+        )
+    }
 }

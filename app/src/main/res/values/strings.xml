@@ -2,6 +2,7 @@
     <string name="app_name">AbsoluteCinema</string>
 
     <string name="btn_error_retry">Retry</string>
+    <string name="btn_see_more_review">See More Reviews</string>
 
     <string name="general_error_message">Failed to load data</string>
     <string name="general_error_message_code">Failed to load data (Error Code: %1$d)</string>
@@ -15,6 +16,6 @@
     <string name="cinema_detail_overview">Overview</string>
     <string name="cinema_detail_watch_trailer">Watch Trailer</string>
     <string name="cinema_detail_reviews">User Reviews</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_filtered_by_genre">✋ Absolute %1$s 🤚</string>
 </resources>

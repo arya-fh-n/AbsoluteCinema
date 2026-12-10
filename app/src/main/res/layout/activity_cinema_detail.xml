@@ -199,14 +199,13 @@
             <TextView
                 android:id="@+id/tvReviewsLabel"
                 style="@style/BodyLarge_Semibold"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16dp"
                 android:layout_marginTop="@dimen/_20dp"
                 android:layout_marginEnd="@dimen/_16dp"
                 android:text="@string/cinema_detail_reviews"
                 android:textColor="?attr/colorOnSurface"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvOverview" />
 
@@ -225,6 +224,23 @@
                 app:layout_constraintTop_toBottomOf="@id/tvReviewsLabel"
                 tools:itemCount="3"
                 tools:listitem="@layout/item_cinema_review" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeeMoreReviews"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:text="@string/btn_see_more_review"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/tvReviewsLabel"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1"
+                app:layout_constraintStart_toEndOf="@id/tvReviewsLabel"
+                app:layout_constraintTop_toTopOf="@id/tvReviewsLabel"
+                tools:visibility="visible" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

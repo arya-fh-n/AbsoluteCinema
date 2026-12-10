@@ -15,7 +15,7 @@
         app:navigationIcon="@drawable/ic_arrow_back"
         app:navigationIconTint="?attr/colorOnSurface"
         app:titleCentered="true"
-        app:titleTextAppearance="@style/HeadlineSmall_Bold"
+        app:titleTextAppearance="@style/BodyLarge_Bold"
         app:titleTextColor="?attr/colorOnSurface"
         tools:title="Absolute Science Fiction" />
 
