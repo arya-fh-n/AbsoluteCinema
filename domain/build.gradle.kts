@@ -18,8 +18,6 @@ android {
 }
 
 dependencies {
-    api(project(":data"))
-
     implementation(libs.coroutines.core)
     implementation(libs.koin.core)
     testImplementation(libs.junit)

@@ -34,25 +34,24 @@ class CinemaDashboardLoadStateAdapter(
         return LoadStateViewHolder(binding, onRetry)
     }
 
-    inner class LoadStateViewHolder(
+    class LoadStateViewHolder(
         private val binding: ItemLoadStateBinding,
-        private val onRetry: () -> Unit
+        onRetry: () -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            binding.btnRetry.setOnClickListener { onRetry() }
+        }
 
         fun bind(loadState: LoadState) = with(binding) {
             val isError = loadState is LoadState.Error
             progressBar.visibleIf(loadState is LoadState.Loading)
             btnRetry.visibleIf(isError)
-
             tvError.visibleIf(isError)
 
             if (isError) {
                 tvError.text = loadState.error.localizedMessage
                     ?: itemView.context.getString(R.string.general_error_message)
-            }
-
-            btnRetry.setOnClickListener {
-                onRetry()
             }
         }
 

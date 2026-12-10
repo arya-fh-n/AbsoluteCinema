@@ -7,7 +7,9 @@ import com.arfdevs.absolutecinema.data.network.AuthInterceptor
 import com.arfdevs.absolutecinema.data.network.NetworkResponseAdapterFactory
 import com.arfdevs.absolutecinema.data.remote.api.ApiClient
 import com.arfdevs.absolutecinema.data.remote.api.MovieApi
+import com.arfdevs.absolutecinema.data.repository.MovieDetailRepositoryImpl
 import com.arfdevs.absolutecinema.data.repository.MovieRepositoryImpl
+import com.arfdevs.absolutecinema.domain.repository.MovieDetailRepository
 import com.arfdevs.absolutecinema.domain.repository.MovieRepository
 import com.chuckerteam.chucker.api.ChuckerCollector
 import org.koin.android.ext.koin.androidContext
@@ -41,6 +43,10 @@ val dataModule = module {
     }
 
     single<MovieRepository> {
-        MovieRepositoryImpl(api = get())
+        MovieRepositoryImpl(api = get(), dispatcher = get())
+    }
+
+    single<MovieDetailRepository> {
+        MovieDetailRepositoryImpl(api = get(), dispatcher = get())
     }
 }

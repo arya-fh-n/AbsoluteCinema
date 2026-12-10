@@ -15,8 +15,10 @@ import com.arfdevs.absolutecinema.domain.model.MovieModel
 import com.arfdevs.absolutecinema.domain.model.PaginatedModel
 import com.arfdevs.absolutecinema.domain.repository.MovieRepository
 import com.arfdevs.absolutecinema.domain.result.DomainResult
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 class MovieRepositoryImpl(
     private val api: MovieApi,
@@ -33,6 +35,7 @@ class MovieRepositoryImpl(
             ),
             pagingSourceFactory = {
                 GenericPagingSource { page ->
+                    delay(250.milliseconds) // Padded coroutines to show loading state for append/prepend
                     when (val response = api.getPopularMovies(page = page)) {
                         is NetworkResultWrapper.Error -> throw Exception(response.message)
                         is NetworkResultWrapper.Exception -> throw response.throwable

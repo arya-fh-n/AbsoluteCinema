@@ -3,8 +3,8 @@
 
     <string name="btn_error_retry">Retry</string>
 
-    <string name="general_error_message">Failed to load movies</string>
-    <string name="general_error_message_code">Failed to load movies (Error Code: %1$d)</string>
+    <string name="general_error_message">Failed to load data</string>
+    <string name="general_error_message_code">Failed to load data (Error Code: %1$d)</string>
     <string name="message_error_empty_cinema_dashboard">No movies available.</string>
     <string name="general_network_error_message">Network error. Please check your connection.</string>
     <string name="general_empty_message">No data found.</string>

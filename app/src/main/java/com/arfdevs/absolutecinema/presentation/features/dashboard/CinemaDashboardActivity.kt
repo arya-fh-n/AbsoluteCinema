@@ -1,19 +1,21 @@
 package com.arfdevs.absolutecinema.presentation.features.dashboard
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
-import androidx.paging.LoadState
-import androidx.recyclerview.widget.GridLayoutManager
-import com.arfdevs.absolutecinema.R
+import androidx.activity.OnBackPressedCallback
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
 import com.arfdevs.absolutecinema.base.BaseActivity
 import com.arfdevs.absolutecinema.databinding.ActivityCinemaDashboardBinding
-import com.arfdevs.absolutecinema.presentation.features.dashboard.adapter.CinemaDashboardAdapter
-import com.arfdevs.absolutecinema.presentation.features.dashboard.adapter.CinemaDashboardLoadStateAdapter
+import com.arfdevs.absolutecinema.presentation.features.dashboard.fragments.CinemaGenresFragmentDirections
+import com.arfdevs.absolutecinema.presentation.features.dashboard.fragments.CinemaNowPlayingFragmentDirections
+import com.arfdevs.absolutecinema.presentation.features.dashboard.helper.UiEvent
 import com.arfdevs.absolutecinema.presentation.features.dashboard.viewmodel.CinemaDashboardViewModel
-import com.arfdevs.absolutecinema.presentation.helper.GridSpacingItemDecoration
+import com.arfdevs.absolutecinema.presentation.features.detail.CinemaDetailActivity
+import com.arfdevs.absolutecinema.presentation.helper.Args
 import com.arfdevs.absolutecinema.presentation.helper.launchAndCollectIn
-import com.arfdevs.absolutecinema.presentation.helper.visibleIf
-import com.arfdevs.absolutecinema.utils.timberDebug
+import com.arfdevs.absolutecinema.presentation.helper.showSnackBar
+import com.arfdevs.absolutecinema.presentation.helper.showToast
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class CinemaDashboardActivity : BaseActivity<ActivityCinemaDashboardBinding>(
@@ -22,90 +24,57 @@ class CinemaDashboardActivity : BaseActivity<ActivityCinemaDashboardBinding>(
 
     private val viewModel: CinemaDashboardViewModel by viewModel()
 
-    private val movieAdapter by lazy {
-        CinemaDashboardAdapter { movie ->
-            Toast.makeText(this, movie.title, Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private val footerStateAdapter by lazy {
-        CinemaDashboardLoadStateAdapter {
-            movieAdapter.retry()
-        }
-    }
-
-    private val headerStateAdapter by lazy {
-        CinemaDashboardLoadStateAdapter {
-            movieAdapter.retry()
-        }
-    }
+    private lateinit var navController: NavController
 
     override fun initView(savedInstanceState: Bundle?) {
         applyInsets(applyTop = true)
+
+        val navHost =
+            supportFragmentManager.findFragmentById(binding.fcvDashboard.id) as NavHostFragment
+        navController = navHost.navController
+
         initListeners()
         initObservers()
     }
 
     private fun initListeners() {
-        binding.rvMovies.apply {
-            layoutManager = GridLayoutManager(this@CinemaDashboardActivity, 2)
-            adapter = movieAdapter.withLoadStateHeaderAndFooter(
-                footer = footerStateAdapter,
-                header = headerStateAdapter
-            )
-            setHasFixedSize(true)
-            if (itemDecorationCount == 0) {
-                addItemDecoration(
-                    GridSpacingItemDecoration(
-                        spanCount = 2,
-                        spacing = resources.getDimensionPixelSize(R.dimen._12dp),
-                    )
-                )
+        onBackPressedDispatcher.addCallback(
+            this@CinemaDashboardActivity,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (!navController.navigateUp()) {
+                        finish()
+                    }
+                }
             }
-        }
+        )
     }
 
     private fun initObservers() = with(viewModel) {
-        popularMovies.launchAndCollectIn(this@CinemaDashboardActivity) {
-            movieAdapter.submitData(it)
-        }
-
-        movieAdapter.loadStateFlow.launchAndCollectIn(this@CinemaDashboardActivity) {loadStates ->
-            timberDebug("Refresh: ${loadStates.refresh} | Append: ${loadStates.append}")
-            val refreshState = loadStates.refresh
-            val appendState = loadStates.append
-            val prependState = loadStates.prepend
-
-            val isRefreshing = listOf(refreshState, appendState, prependState).any {
-                it is LoadState.Loading
+        uiEvent.launchAndCollectIn(this@CinemaDashboardActivity) { event ->
+            when (event) {
+                is UiEvent.Navigation.ToDetail -> openCinemaDetail(event.movieId)
+                UiEvent.Navigation.ToGenreSelect -> toGenreSelect()
+                UiEvent.Navigation.ToCinemaByGenre -> toCinemaByGenre()
+                is UiEvent.ShowSnackBar -> showSnackBar(binding.root, event.message)
+                is UiEvent.ShowToast -> showToast(event.message)
             }
-
-            binding.pbDashboard.visibleIf(isRefreshing)
-
-            val isEmpty = listOf(refreshState, appendState, prependState).any {
-                it is LoadState.NotLoading && movieAdapter.itemCount == 0
-            }
-
-            val refreshError = loadStates.refresh as? LoadState.Error
-            val appendError = loadStates.append as? LoadState.Error
-            val prependError = loadStates.prepend as? LoadState.Error
-            val hasError = listOf(refreshError, appendError, prependError).any {
-                it != null
-            }
-
-            val error = listOf(refreshError, appendError, prependError).firstNotNullOfOrNull {
-                it?.error?.localizedMessage
-            } ?: getString(R.string.general_error_message)
-
-            binding.layoutError.visibleIf(hasError)
-            if (hasError) binding.tvErrorMessage.text = error
-
-            binding.rvMovies.visibleIf(movieAdapter.itemCount > 0)
         }
     }
 
-    override fun onDestroy() {
-        binding.rvMovies.adapter = null
-        super.onDestroy()
+
+    private fun toGenreSelect() = navController.navigate(
+        CinemaNowPlayingFragmentDirections.actionNowPlayingToGenreSelect()
+    )
+
+    private fun toCinemaByGenre() = navController.navigate(
+        CinemaGenresFragmentDirections.actionGenreSelectToCinemaByGenre()
+    )
+
+    private fun openCinemaDetail(movieId: Int) {
+        startActivity(Intent(this@CinemaDashboardActivity, CinemaDetailActivity::class.java).apply {
+            putExtra(Args.MOVIE_DETAIL_ID, movieId)
+        })
     }
+
 }

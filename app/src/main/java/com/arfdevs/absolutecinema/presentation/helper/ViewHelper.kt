@@ -4,6 +4,7 @@ import android.app.Activity
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
 
 fun View.gone() {
     this.visibility = View.GONE
@@ -46,3 +47,21 @@ internal fun Fragment.showToast(
 ) {
     Toast.makeText(requireContext(), message, duration).show()
 }
+
+inline fun showSnackBar(
+    view: View,
+    message: String,
+    duration: Int = Snackbar.LENGTH_SHORT,
+    actionText: String = "",
+    crossinline action: () -> Unit = {}
+) {
+    Snackbar.make(view, message, duration).apply {
+        if (duration != Snackbar.LENGTH_SHORT) {
+            setAction(actionText.ifEmpty { "Close" }) {
+                action()
+                dismiss()
+            }
+        }
+    }.show()
+}
+

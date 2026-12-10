@@ -8,10 +8,12 @@ import com.arfdevs.absolutecinema.domain.model.GenreModel
 import com.arfdevs.absolutecinema.domain.model.MovieModel
 import com.arfdevs.absolutecinema.domain.repository.MovieRepository
 import com.arfdevs.absolutecinema.presentation.features.dashboard.helper.GenreFilterMode
+import com.arfdevs.absolutecinema.presentation.features.dashboard.helper.UiEvent
 import com.arfdevs.absolutecinema.presentation.features.dashboard.model.GenreChipUiModel
 import com.arfdevs.absolutecinema.presentation.helper.handleResult
 import com.arfdevs.absolutecinema.presentation.helper.state.UiState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,9 +21,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,6 +33,13 @@ import kotlin.collections.filter
 class CinemaDashboardViewModel(
     private val repository: MovieRepository,
 ) : ViewModel() {
+
+    private val _uiEvent = Channel<UiEvent>(Channel.BUFFERED)
+    val uiEvent = _uiEvent.receiveAsFlow()
+
+    fun onEvent(event: UiEvent) = viewModelScope.launch {
+        _uiEvent.send(event)
+    }
 
     /**
      * Popular movies, emitting Flow from repository

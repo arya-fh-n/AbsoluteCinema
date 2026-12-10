@@ -17,13 +17,6 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
-        <action
-            android:id="@+id/action_nowPlayingScreen_to_cinemaDetailActivity"
-            app:destination="@id/cinemaDetailActivity"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
     <fragment
         android:id="@+id/genreSelectScreen"
@@ -31,7 +24,7 @@
         android:label="Genres List"
         tools:layout="@layout/fragment_cinema_genres">
         <action
-            android:id="@+id/action_cinemaGenresFragment_to_cinemaFilteredByGenreFragment"
+            android:id="@+id/action_genreSelect_to_cinemaByGenre"
             app:destination="@id/cinemaByGenreScreen"
             app:enterAnim="@anim/slide_in_right"
             app:exitAnim="@anim/slide_out_left"
@@ -42,24 +35,6 @@
         android:id="@+id/cinemaByGenreScreen"
         android:name="com.arfdevs.absolutecinema.presentation.features.dashboard.fragments.CinemaFilteredByGenreFragment"
         android:label="Cinemas Filtered by Genres"
-        tools:layout="@layout/fragment_cinema_filtered_by_genre">
-        <action
-            android:id="@+id/action_cinemaByGenreScreen_to_cinemaDetailActivity"
-            app:destination="@id/cinemaDetailActivity"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
-    </fragment>
-
-    <activity
-        android:id="@+id/cinemaDetailActivity"
-        android:name="com.arfdevs.absolutecinema.presentation.features.detail.CinemaDetailActivity"
-        android:label="Cinema Detail Activity"
-        tools:layout="@layout/activity_cinema_detail">
-        <argument
-            android:name="movieId"
-            app:argType="integer" />
-    </activity>
+        tools:layout="@layout/fragment_cinema_filtered_by_genre"/>
 
 </navigation>

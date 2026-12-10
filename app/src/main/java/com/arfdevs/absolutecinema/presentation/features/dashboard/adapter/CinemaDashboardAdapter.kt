@@ -4,7 +4,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.arfdevs.absolutecinema.R
 import com.arfdevs.absolutecinema.databinding.ItemCinemaDashboardBinding
@@ -49,6 +48,8 @@ class CinemaDashboardAdapter(
             Glide.with(binding.ivPoster.context)
                 .load(imageUrl)
                 .centerCrop()
+                .placeholder(R.drawable.ic_account)
+                .error(R.drawable.ic_account)
                 .into(binding.ivPoster)
 
             binding.root.setOnClickListener { onItemClick(movie) }
