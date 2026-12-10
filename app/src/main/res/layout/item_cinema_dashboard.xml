@@ -38,17 +38,18 @@
 
             <TextView
                 android:id="@+id/tvTitle"
+                style="@style/BodyMedium_Bold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textAppearance="@style/BodyMedium_Bold"
-                tools:text="The Lord of The Ring" />
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="The Lord of The Rings" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="@dimen/_4dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -62,11 +63,11 @@
 
                 <TextView
                     android:id="@+id/tvRating"
+                    style="@style/BodySmall_Medium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
-                    android:textAppearance="@style/BodySmall_Medium"
-                    android:textColor="?android:attr/textColorSecondary"
+                    android:layout_marginStart="@dimen/_4dp"
+                    android:textColor="?attr/colorSecondary"
                     tools:text="(8.5)" />
 
             </LinearLayout>

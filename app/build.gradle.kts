@@ -46,6 +46,10 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.material)
 
+    // Navigation
+    implementation(libs.androidx.navigation)
+    implementation(libs.androidx.navigation.ui)
+
     // Koin
     implementation(libs.koin.android)
     implementation(libs.koin.core)

@@ -1,7 +1,8 @@
 package com.arfdevs.absolutecinema.data.remote.api
 
 import com.arfdevs.absolutecinema.data.network.NetworkResultWrapper
-import com.arfdevs.absolutecinema.data.remote.response.PopularMovieResponse
+import com.arfdevs.absolutecinema.data.remote.response.MovieGenresResponse
+import com.arfdevs.absolutecinema.data.remote.response.PopularMoviesResponse
 import com.arfdevs.absolutecinema.data.remote.response.PaginatedResponse
 import retrofit2.http.GET
 import retrofit2.http.Query
@@ -11,5 +12,12 @@ interface MovieApi {
     suspend fun getPopularMovies(
         @Query("page") page: Int = 1,
         @Query("region") region: String = "ID"
-    ): NetworkResultWrapper<PaginatedResponse<PopularMovieResponse>>
+    ): NetworkResultWrapper<PaginatedResponse<PopularMoviesResponse>>
+
+    @GET("genre/movie/list")
+    suspend fun getMovieGenres(
+        @Query("language") language: String = "en"
+    ): NetworkResultWrapper<MovieGenresResponse>
+
+
 }
