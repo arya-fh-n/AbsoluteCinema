@@ -1,4 +1,4 @@
-package com.arfdevs.absolutecinema.presentation.state
+package com.arfdevs.absolutecinema.presentation.helper.state
 
 import com.arfdevs.absolutecinema.domain.result.DomainResult
 
@@ -12,9 +12,6 @@ sealed class UiState<out R> {
     ) : UiState<Nothing>(), CommonError
 
     object Loading : UiState<Nothing>()
-    data class Progress(
-        val percent: Int
-    ) : UiState<Nothing>()
 
     object Empty : UiState<Nothing>()
     data class ErrorEmpty(
@@ -31,18 +28,3 @@ sealed class UiState<out R> {
     }
 }
 
-fun <T> DomainResult<T>.handleResult(): UiState<T> {
-    return when (this) {
-        is DomainResult.EmptyState -> UiState.ErrorEmpty(
-            message = message.orEmpty(),
-            errorCode = responseStatusCode ?: 0
-        )
-        is DomainResult.ErrorState -> UiState.Error(
-            message = message.orEmpty(),
-            errorCode = responseStatusCode ?: 0
-        )
-        DomainResult.NetworkError -> UiState.ErrorConnection
-        is DomainResult.TechnicalError -> UiState.Empty
-        is DomainResult.Success -> UiState.Success(data, message)
-    }
-}
