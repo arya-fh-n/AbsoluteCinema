@@ -1,4 +1,4 @@
-package com.arfdevs.absolutecinema.presentation.adapter
+package com.arfdevs.absolutecinema.presentation.features.dashboard.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -9,9 +9,9 @@ import com.bumptech.glide.Glide
 import com.arfdevs.absolutecinema.databinding.ItemMovieBinding
 import com.arfdevs.absolutecinema.domain.model.MovieModel
 
-class MovieAdapter(
+class CinemaDashboardAdapter(
     private val onItemClick: (MovieModel) -> Unit = {}
-) : ListAdapter<MovieModel, MovieAdapter.MovieViewHolder>(MovieDiffCallback()) {
+) : ListAdapter<MovieModel, CinemaDashboardAdapter.MovieViewHolder>(MOVIE_DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MovieViewHolder {
         val binding = ItemMovieBinding.inflate(
@@ -51,11 +51,13 @@ class MovieAdapter(
         }
     }
 
-    private class MovieDiffCallback : DiffUtil.ItemCallback<MovieModel>() {
-        override fun areItemsTheSame(oldItem: MovieModel, newItem: MovieModel): Boolean =
-            oldItem.id == newItem.id
+    companion object {
+        private val MOVIE_DIFF_CALLBACK = object : DiffUtil.ItemCallback<MovieModel>() {
+            override fun areItemsTheSame(oldItem: MovieModel, newItem: MovieModel): Boolean =
+                oldItem.id == newItem.id
 
-        override fun areContentsTheSame(oldItem: MovieModel, newItem: MovieModel): Boolean =
-            oldItem == newItem
+            override fun areContentsTheSame(oldItem: MovieModel, newItem: MovieModel): Boolean =
+                oldItem == newItem
+        }
     }
 }
