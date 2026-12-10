@@ -21,6 +21,17 @@ interface MovieApi {
         @Query("language") language: String = "en"
     ): NetworkResultWrapper<MovieGenresResponse>
 
+    @GET("discover/movie")
+    suspend fun getMoviesByGenre(
+        @Query("include_adult") includeAdult: Boolean = false,
+        @Query("include_video") includeVideo: Boolean = false,
+        @Query("language") language: String = "en-US",
+        @Query("sort_by") sortBy: String = "popularity.desc",
+        @Query("with_release_type") withReleaseType: String = "2|3",
+        @Query("page") page: Int = 1,
+        @Query("with_genres") withGenres: String,
+    ): NetworkResultWrapper<PaginatedResponse<PopularMoviesResponse>>
+
     @GET("movie/{movie_id}")
     suspend fun getMovieDetail(
         @Path("movie_id") movieId: Int,

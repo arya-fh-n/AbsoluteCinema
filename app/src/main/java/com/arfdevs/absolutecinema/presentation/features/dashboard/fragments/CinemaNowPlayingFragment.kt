@@ -89,6 +89,16 @@ class CinemaNowPlayingFragment : BaseFragment<
         binding.btnRetry.setOnClickListener {
             movieAdapter.retry()
         }
+
+        binding.tbNowPlaying.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.selectGenres -> {
+                    viewModel.onEvent(UiEvent.Navigation.ToGenreSelect)
+                    true
+                }
+                else -> false
+            }
+        }
     }
 
     private fun initObservers() = with(viewModel) {
@@ -121,9 +131,13 @@ class CinemaNowPlayingFragment : BaseFragment<
         }
     }
 
+    override fun onDestroyView() {
+        binding.rvMovies.adapter = null
+        super.onDestroyView()
+    }
 
     companion object {
-        const val SPAN_COUNT = 2
+        private const val SPAN_COUNT = 2
     }
 
 

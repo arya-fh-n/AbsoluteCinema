@@ -10,6 +10,6 @@ interface MovieRepository {
     fun getPopularMovies(): Flow<PagingData<MovieModel>>
     suspend fun getGenres(): DomainResult<GenreModel>
     fun getMoviesByGenre(
-        withGenres: String?
+        withGenres: Int
     ): Flow<PagingData<MovieModel>>
 }

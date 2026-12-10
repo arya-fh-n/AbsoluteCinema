@@ -9,16 +9,6 @@
     android:orientation="vertical"
     tools:context=".presentation.features.dashboard.CinemaDashboardActivity">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/tbDashboard"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorSurface"
-        app:title="AbsoluteCinema"
-        app:titleCentered="true"
-        app:titleTextAppearance="@style/HeadlineSmall_Bold"
-        app:titleTextColor="?attr/colorOnSurface" />
-
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fcvDashboard"
         android:name="androidx.navigation.fragment.NavHostFragment"

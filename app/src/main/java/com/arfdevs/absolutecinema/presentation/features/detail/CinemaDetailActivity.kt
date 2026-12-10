@@ -63,7 +63,7 @@ class CinemaDetailActivity : BaseActivity<ActivityCinemaDetailBinding>(
     private fun initObservers() = with(viewModel) {
         details.launchAndCollectIn(this@CinemaDetailActivity) { state ->
             val isLoading = state is UiState.Loading
-            binding.progressBar.visibleIf(isLoading)
+            binding.pbDetail.visibleIf(isLoading)
 
             val isError = state.isError(true)
             val errorMessage = when (state) {

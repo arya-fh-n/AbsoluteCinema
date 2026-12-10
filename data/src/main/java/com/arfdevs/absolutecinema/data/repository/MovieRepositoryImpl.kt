@@ -66,7 +66,7 @@ class MovieRepositoryImpl(
     }
 
     override fun getMoviesByGenre(
-        withGenres: String?
+        withGenres: Int
     ): Flow<PagingData<MovieModel>> {
         return Pager(
             config = PagingConfig(
@@ -77,10 +77,21 @@ class MovieRepositoryImpl(
             ),
             pagingSourceFactory = {
                 GenericPagingSource { page ->
-                    // TODO Call API with genres filter
-                    PaginatedModel(
-                        results = listOf<MovieModel>()
-                    )
+                    delay(350.milliseconds) // Padded coroutines to show loading state for append/prepend
+                    when (val response = api.getMoviesByGenre(page = page, withGenres = withGenres.toString())) {
+                        is NetworkResultWrapper.Error -> throw Exception(response.message)
+                        is NetworkResultWrapper.Exception -> throw response.throwable
+                        is NetworkResultWrapper.Success -> {
+                            PaginatedModel(
+                                results = response.data?.pagedList?.map {
+                                    it.toDomain()
+                                } ?: emptyList(),
+                                page = response.data?.page.orZero(),
+                                totalPages = response.data?.totalPages.orZero(),
+                                totalResults = response.data?.totalResults.orZero()
+                            )
+                        }
+                    }
                 }
             }
         ).flow
