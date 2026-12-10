@@ -7,12 +7,9 @@ import com.arfdevs.absolutecinema.data.dispatcher.CoroutinesDispatcherProvider
 import com.arfdevs.absolutecinema.data.mapper.toDomain
 import com.arfdevs.absolutecinema.data.network.NetworkResultWrapper
 import com.arfdevs.absolutecinema.data.remote.api.MovieApi
-import com.arfdevs.absolutecinema.data.remote.request.MovieByGenreRequest
-import com.arfdevs.absolutecinema.data.remote.response.PaginatedResponse
 import com.arfdevs.absolutecinema.data.utils.orZero
 import com.arfdevs.absolutecinema.data.utils.processResponse
 import com.arfdevs.absolutecinema.domain.base.GenericPagingSource
-import com.arfdevs.absolutecinema.domain.model.GenreItemModel
 import com.arfdevs.absolutecinema.domain.model.GenreModel
 import com.arfdevs.absolutecinema.domain.model.MovieModel
 import com.arfdevs.absolutecinema.domain.model.PaginatedModel
@@ -65,8 +62,8 @@ class MovieRepositoryImpl(
         }
     }
 
-    override suspend fun getMoviesByGenre(
-        request: MovieByGenreRequest
+    override fun getMoviesByGenre(
+        withGenres: String?
     ): Flow<PagingData<MovieModel>> {
         return Pager(
             config = PagingConfig(
@@ -77,6 +74,7 @@ class MovieRepositoryImpl(
             ),
             pagingSourceFactory = {
                 GenericPagingSource { page ->
+                    // TODO Call API with genres filter
                     PaginatedModel(
                         results = listOf<MovieModel>()
                     )
